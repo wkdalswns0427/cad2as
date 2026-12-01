@@ -1,12 +1,23 @@
 @echo off
 rem Start cad2as (Windows). Double-click this file.
+setlocal
 cd /d "%~dp0"
 if exist .venv\Scripts\python.exe goto start
 set PY=
-for %%v in (3.11 3.12 3.13 3.10) do if not defined PY (py -%%v -c "import sys" >nul 2>&1 && set PY=py -%%v)
+echo Looking for Python 3.10 to 3.13 ...
+for %%v in (3.11 3.12 3.13 3.10) do call :try py -%%v
+for %%v in (3.11 3.12 3.13 3.10) do call :try python%%v
+call :try python
+call :try python3
+for %%v in (311 312 313 310) do (
+  call :try "%LocalAppData%\Programs\Python\Python%%v\python.exe"
+  call :try "%ProgramFiles%\Python%%v\python.exe"
+  call :try "%SystemDrive%\Python%%v\python.exe"
+)
 if not defined PY goto nopy
+echo Using %PY%
 echo First start: installing the CAD kernel (about 400 MB, a few minutes).
-%PY% -m venv .venv || goto fail
+call %PY% -m venv .venv || goto fail
 .venv\Scripts\python -m pip install -q --upgrade pip
 .venv\Scripts\python -m pip install -q -r requirements.txt || goto fail
 :start
@@ -14,7 +25,17 @@ echo First start: installing the CAD kernel (about 400 MB, a few minutes).
 pause
 exit /b
 :nopy
-echo cad2as needs Python 3.10 to 3.13. Install it from python.org and start this again.
+echo.
+echo No usable Python found. cad2as needs 64-bit (x64) Python 3.10, 3.11, 3.12 or 3.13.
+echo Newer, 32-bit and ARM64 versions are not used.
+echo.
+echo Found on this PC:
+py --list 2>nul <nul
+where python 2>nul
+echo.
+echo Get it at https://www.python.org/downloads/windows/
+echo Take the newest 3.12 or 3.13 that has "Windows installer (64-bit)" and tick
+echo "Add python.exe to PATH". Then start this file again.
 pause
 exit /b 1
 :fail
@@ -22,3 +43,9 @@ rmdir /s /q .venv
 echo Installing failed. Check the internet connection and start this again.
 pause
 exit /b 1
+
+rem Keep the first Python that has the right version and is 64-bit (x64), the only kind the CAD kernel is built for.
+:try
+if defined PY exit /b 0
+call %* -c "import sys,sysconfig; sys.exit(not ((3,10) <= sys.version_info[:2] <= (3,13) and sysconfig.get_platform() == 'win-amd64'))" >nul 2>&1 <nul && set PY=%*
+exit /b 0
