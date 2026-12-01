@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cad2as weld planner</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231b2430'/><path d='M7 22h18M9 22l7-13' stroke='%23e8590c' stroke-width='3' stroke-linecap='round' fill='none'/></svg>">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
+</head>
+<body>
+<header>
+  <div class="brand"><b>cad2as</b><span>weld planner</span></div>
+  <div class="jobname" id="jobname" hidden>
+    <label title="Short name used for every program and point on the controller">Job <input id="jobid" maxlength="6" spellcheck="false" aria-label="Job name"></label>
+    <input id="jobtitle" placeholder="Title" spellcheck="false" aria-label="Job title">
+  </div>
+  <nav id="flow" aria-label="Progress"></nav>
+  <div class="actions">
+    <button id="btn-open">Open drawing</button>
+    <button id="btn-jobs" class="ghost">Jobs</button>
+    <button id="btn-cell" class="ghost">Cell settings</button>
+    <button id="btn-export" class="primary" disabled>Export AS</button>
+  </div>
+</header>
+<main>
+  <aside id="left">
+    <div class="tabs" role="tablist">
+      <button role="tab" data-tab="steps" class="on">Steps</button>
+      <button role="tab" data-tab="joints">Joints<i id="n-joints"></i></button>
+      <button role="tab" data-tab="parts">Parts</button>
+    </div>
+    <div class="pane" id="pane-steps"></div>
+    <div class="pane" id="pane-joints" hidden></div>
+    <div class="pane" id="pane-parts" hidden></div>
+  </aside>
+  <section id="view">
+    <div id="canvas"></div>
+    <div id="toolbar" hidden>
+      <div class="seg" id="modes">
+        <button data-mode="select" class="on" title="Select welds and waypoints (Esc)">Select</button>
+        <button data-mode="weld" title="Click edges to make a weld (W)">Pick weld</button>
+        <button data-mode="via" title="Click the part to set a waypoint (P)">Waypoint</button>
+        <button data-mode="corner" title="Click the three corners O, X, Y (C)">Corners</button>
+      </div>
+      <div class="seg" id="views">
+        <button data-view="iso">Fit</button><button data-view="cell">Cell</button><button data-view="top">Top</button><button data-view="front">Front</button><button data-view="right">Side</button>
+      </div>
+      <div class="seg" id="shows">
+        <button data-show="robot" class="on">Robot</button><button data-show="joints" class="on">Joints</button><button data-show="air" class="on">Path</button>
+      </div>
+    </div>
+    <div id="hint" hidden></div>
+    <div id="tip" hidden></div>
+    <div id="empty">
+      <div class="card">
+        <h1>Open a drawing to plan its welds</h1>
+        <p>Drop a <b>STEP</b> file here, or an Inventor <b>.ipt</b> / <b>.iam</b>.</p>
+        <div class="row"><button class="primary" id="empty-open">Choose a file</button><button id="empty-path" class="ghost">Open by path</button></div>
+        <div id="empty-more"></div>
+      </div>
+    </div>
+    <div id="busy" hidden><span class="spin"></span><em></em></div>
+    <div id="sim" hidden>
+      <button id="play" title="Run the AS file in the model (space)">Run</button>
+      <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Time">
+      <span id="simtime" class="num"></span>
+      <select id="simspeed" aria-label="Playback speed"><option value="1">1x</option><option value="5" selected>5x</option><option value="20">20x</option></select>
+      <span id="simwhere"></span>
+    </div>
+  </section>
+  <aside id="right">
+    <div id="inspector"></div>
+    <div id="checks"></div>
+  </aside>
+</main>
+<div id="code" hidden>
+  <div class="codebar"><b id="codename"></b><span id="codeinfo"></span><span class="grow"></span><button id="code-copy" class="ghost">Copy</button><button id="code-close" class="ghost">Close</button></div>
+  <pre id="codetext" tabindex="0"></pre>
+</div>
+<dialog id="dlg"></dialog>
+<div id="toasts" aria-live="polite"></div>
+<input type="file" id="file" hidden accept=".step,.stp,.iges,.igs,.brep,.brp,.ipt,.iam">
+<input type="file" id="jobfile" hidden accept=".json">
+<script type="module" src="app.js"></script>
+</body>
+</html>

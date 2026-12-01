@@ -1,0 +1,160 @@
+{
+ "format": "cad2as-job",
+ "version": 1,
+ "id": "tubeon",
+ "title": "tube_on_plate",
+ "model": {
+  "path": "/Users/cmj/Desktop/Stellar/control_program/work/tube_on_plate.step",
+  "sha": "60a28d4ad1910f80c146b44e06ad4cb556e9a259404e89a39afaab5f70cb2a7b",
+  "name": "tube_on_plate.step"
+ },
+ "roles": {},
+ "setups": [
+  {
+   "id": "S1",
+   "name": "Setup 1",
+   "ext": {
+    "mode": "hold",
+    "values": [
+     0,
+     0,
+     0
+    ]
+   },
+   "frame": {
+    "o": [
+     0,
+     0,
+     8
+    ],
+    "x": [
+     200,
+     0,
+     8
+    ],
+    "y": [
+     0,
+     200,
+     8
+    ],
+    "confirmed": false
+   },
+   "place": {
+    "pose": [
+     -100,
+     1150,
+     150,
+     0,
+     0,
+     0
+    ],
+    "measured": false
+   },
+   "ops": [
+    {
+     "type": "weld",
+     "id": "w1",
+     "name": "Weld 1",
+     "on": true,
+     "refs": [
+      {
+       "edge": 14,
+       "s0": 0,
+       "s1": 188.49555921538757,
+       "rev": false,
+       "out": [
+        -0.707107,
+        0,
+        0.707107
+       ],
+       "sig": {
+        "mid": [
+         70,
+         100,
+         8
+        ],
+        "len": 188.4956,
+        "solid": "Pipe"
+       }
+      }
+     ],
+     "out": [
+      -0.7071067811865475,
+      8.659560562354932e-17,
+      0.7071067811865476
+     ],
+     "reverse": false,
+     "schedule": 1,
+     "trim": [
+      0,
+      0
+     ],
+     "stitch": null,
+     "overlap": 5,
+     "work": null,
+     "travel": null,
+     "roll": null,
+     "wrist": null,
+     "offset": [
+      0,
+      0
+     ]
+    },
+    {
+     "type": "weld",
+     "id": "w2",
+     "name": "Weld 2",
+     "on": true,
+     "refs": [
+      {
+       "edge": 9,
+       "sig": {
+        "mid": [
+         100,
+         0,
+         8
+        ],
+        "len": 200,
+        "solid": "Plate"
+       }
+      },
+      {
+       "edge": 7,
+       "sig": {
+        "mid": [
+         200,
+         100,
+         8
+        ],
+        "len": 200,
+        "solid": "Plate"
+       }
+      }
+     ],
+     "out": [
+      0,
+      -0.7071067811865474,
+      0.7071067811865477
+     ],
+     "reverse": false,
+     "schedule": 1,
+     "trim": [
+      0,
+      0
+     ],
+     "stitch": null,
+     "overlap": 5,
+     "work": null,
+     "travel": null,
+     "roll": null,
+     "wrist": null,
+     "offset": [
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ ],
+ "counter": 3
+}

@@ -1,0 +1,18 @@
+' iLogic rule for Autodesk Inventor: writes the active part or assembly as a STEP file
+' next to the Inventor file. Manage > iLogic > Add Rule, paste this, run it.
+' Not tested on this project's machines; the translator ID is from Autodesk's API reference.
+Dim doc As Document = ThisApplication.ActiveDocument
+If doc.FullFileName = "" Then
+    MessageBox.Show("Save the file first.", "STEP for cad2as")
+    Return
+End If
+Dim addin As TranslatorAddIn = ThisApplication.ApplicationAddIns.ItemById("{90AF7F40-0C01-11D5-8E83-0010B541CD80}")
+If Not addin.Activated Then addin.Activate()
+Dim ctx As TranslationContext = ThisApplication.TransientObjects.CreateTranslationContext()
+ctx.Type = IOMechanismEnum.kFileBrowseIOMechanism
+Dim opts As NameValueMap = ThisApplication.TransientObjects.CreateNameValueMap()
+addin.HasSaveCopyAsOptions(doc, ctx, opts)
+Dim medium As DataMedium = ThisApplication.TransientObjects.CreateDataMedium()
+medium.FileName = System.IO.Path.ChangeExtension(doc.FullFileName, ".stp")
+addin.SaveCopyAs(doc, ctx, opts, medium)
+MessageBox.Show("Saved " & medium.FileName, "STEP for cad2as")

@@ -1,0 +1,353 @@
+{
+ "format": "cad2as-job",
+ "version": 1,
+ "id": "window",
+ "title": "window_frame",
+ "model": {
+  "path": "/Users/cmj/Desktop/Stellar/control_program/work/window_frame.step",
+  "sha": "9c5c43750e19edcea2bf292fffb025509237bab92d2126b6b2029fef0b92a844",
+  "name": "window_frame.step"
+ },
+ "roles": {},
+ "setups": [
+  {
+   "id": "S1",
+   "name": "Setup 1",
+   "ext": {
+    "mode": "hold",
+    "values": [
+     0,
+     0,
+     0
+    ]
+   },
+   "frame": {
+    "o": [
+     0,
+     0,
+     50
+    ],
+    "x": [
+     1200,
+     0,
+     50
+    ],
+    "y": [
+     0,
+     900,
+     50
+    ],
+    "confirmed": true,
+    "picked": false
+   },
+   "place": {
+    "pose": [
+     -597.5,
+     800,
+     150,
+     0,
+     0,
+     0
+    ],
+    "measured": false
+   },
+   "ops": [
+    {
+     "type": "weld",
+     "id": "w1",
+     "name": "Weld 1",
+     "on": true,
+     "refs": [
+      {
+       "edge": 83,
+       "s0": 0.00017395019531249968,
+       "s1": 70.71067811865466,
+       "rev": false,
+       "out": [
+        0,
+        0,
+        1
+       ],
+       "sig": {
+        "mid": [
+         25,
+         25,
+         50
+        ],
+        "len": 70.7107,
+        "solid": "Left stile"
+       }
+      }
+     ],
+     "out": [
+      -8.659560562354934e-17,
+      8.659560562354934e-17,
+      1
+     ],
+     "reverse": false,
+     "schedule": 2,
+     "trim": [
+      0,
+      0
+     ],
+     "stitch": null,
+     "overlap": 5,
+     "work": null,
+     "travel": null,
+     "roll": null,
+     "wrist": null,
+     "offset": [
+      0,
+      0
+     ]
+    },
+    {
+     "type": "weld",
+     "id": "w2",
+     "name": "Weld 2",
+     "on": true,
+     "refs": [
+      {
+       "edge": 59,
+       "s0": 0.00017395019537416338,
+       "s1": 70.7106781186547,
+       "rev": false,
+       "out": [
+        0,
+        0,
+        1
+       ],
+       "sig": {
+        "mid": [
+         25,
+         875,
+         50
+        ],
+        "len": 70.7107,
+        "solid": "Top rail"
+       }
+      }
+     ],
+     "out": [
+      1.7319121124709868e-16,
+      1.7319121124709868e-16,
+      1
+     ],
+     "reverse": false,
+     "schedule": 2,
+     "trim": [
+      0,
+      0
+     ],
+     "stitch": null,
+     "overlap": 5,
+     "work": null,
+     "travel": null,
+     "roll": null,
+     "wrist": null,
+     "offset": [
+      0,
+      0
+     ]
+    },
+    {
+     "type": "weld",
+     "id": "w3",
+     "name": "Weld 3",
+     "on": true,
+     "refs": [
+      {
+       "edge": 11,
+       "s0": 0.00017395019531250011,
+       "s1": 70.71067811865476,
+       "rev": false,
+       "out": [
+        0,
+        0,
+        1
+       ],
+       "sig": {
+        "mid": [
+         1175,
+         25,
+         50
+        ],
+        "len": 70.7107,
+        "solid": "Bottom rail"
+       }
+      }
+     ],
+     "out": [
+      -8.659560562354934e-17,
+      -8.659560562354934e-17,
+      1
+     ],
+     "reverse": false,
+     "schedule": 2,
+     "trim": [
+      0,
+      0
+     ],
+     "stitch": null,
+     "overlap": 5,
+     "work": null,
+     "travel": null,
+     "roll": null,
+     "wrist": null,
+     "offset": [
+      0,
+      0
+     ]
+    },
+    {
+     "type": "weld",
+     "id": "w4",
+     "name": "Weld 4",
+     "on": true,
+     "refs": [
+      {
+       "edge": 35,
+       "s0": 0.00017395019545455207,
+       "s1": 70.71067811865476,
+       "rev": false,
+       "out": [
+        0,
+        0,
+        1
+       ],
+       "sig": {
+        "mid": [
+         1175,
+         875,
+         50
+        ],
+        "len": 70.7107,
+        "solid": "Right stile"
+       }
+      }
+     ],
+     "out": [
+      1.7319121124709868e-16,
+      -1.7319121124709868e-16,
+      1
+     ],
+     "reverse": false,
+     "schedule": 2,
+     "trim": [
+      0,
+      0
+     ],
+     "stitch": null,
+     "overlap": 5,
+     "work": null,
+     "travel": null,
+     "roll": null,
+     "wrist": null,
+     "offset": [
+      0,
+      0
+     ]
+    },
+    {
+     "type": "weld",
+     "id": "w5",
+     "name": "Weld 5",
+     "on": true,
+     "refs": [
+      {
+       "edge": 108,
+       "s0": 0,
+       "s1": 50,
+       "rev": false,
+       "out": [
+        0,
+        0,
+        1
+       ],
+       "sig": {
+        "mid": [
+         600,
+         850,
+         50
+        ],
+        "len": 50,
+        "solid": "Mullion"
+       }
+      }
+     ],
+     "out": [
+      0,
+      2.4492935982947064e-16,
+      1
+     ],
+     "reverse": false,
+     "schedule": 2,
+     "trim": [
+      0,
+      0
+     ],
+     "stitch": null,
+     "overlap": 5,
+     "work": null,
+     "travel": null,
+     "roll": null,
+     "wrist": null,
+     "offset": [
+      0,
+      0
+     ]
+    },
+    {
+     "type": "weld",
+     "id": "w6",
+     "name": "Weld 6",
+     "on": true,
+     "refs": [
+      {
+       "edge": 101,
+       "s0": 0,
+       "s1": 50,
+       "rev": false,
+       "out": [
+        0,
+        0,
+        1
+       ],
+       "sig": {
+        "mid": [
+         600,
+         50,
+         50
+        ],
+        "len": 50,
+        "solid": "Mullion"
+       }
+      }
+     ],
+     "out": [
+      0,
+      2.4492935982947064e-16,
+      1
+     ],
+     "reverse": false,
+     "schedule": 2,
+     "trim": [
+      0,
+      0
+     ],
+     "stitch": null,
+     "overlap": 5,
+     "work": null,
+     "travel": null,
+     "roll": null,
+     "wrist": null,
+     "offset": [
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ ],
+ "counter": 6
+}
