@@ -8,6 +8,9 @@ Replace `f01` with your job name. Commands are typed on the keyboard screen of t
 2. `TOOL`, then ENTER at `Change?`. Enter the six values under Cell settings > TOOL and torch. Jog in tool coordinates: +Z must push the wire tip straight out along the wire.
 3. Jog to any bent pose, type `WHERE`, copy both lines into Cell settings > WHERE test.
 4. Jog to the planned home pose and check it is clear of both positioners at every angle.
+5. `ULIMIT` and `LLIMIT`, ENTER at `Change?`. Copy the Current rows into Cell settings > Robot > Joint limits.
+6. Sensor arm on the torch? Tick *Sensor arm fitted* under TOOL and torch, set its output under Process, set `USE_ROBOT_INPUT 1` in the
+   Arduino sketch, and check the wrist load ([folder_check.md](folder_check.md)).
 
 ## Load
 

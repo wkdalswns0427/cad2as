@@ -12,8 +12,8 @@ Double-click `run.command`. The app opens in the browser. Keep the terminal wind
 
 | Page, in this order | Enter | Controller command |
 | --- | --- | --- |
-| Robot | Number of axes, home pose clear of both positioners | `ID` |
-| TOOL and torch | Six TOOL values, tick the box | `TOOL` |
+| Robot | Number of axes, home pose clear of both positioners, joint limits | `ID`, `ULIMIT`, `LLIMIT` |
+| TOOL and torch | Six TOOL values, tick the box. Sensor arm on the torch: tick it | `TOOL` |
 | WHERE test | Values of any bent pose, then *Compare* | `WHERE` |
 | Schedules | Speed, amps, volts for your wall thickness | |
 
@@ -70,5 +70,5 @@ More: [docs/at_the_robot.md](docs/at_the_robot.md)
 
 ## 7. Limits
 
-It avoids only what is in the drawing, the torch and the forearm. Track and positioners stand still while welding. No seam tracking:
+It avoids only what is in the drawing, and the robot itself. Track and positioners stand still while welding. No seam tracking:
 gaps and distortion are not corrected.

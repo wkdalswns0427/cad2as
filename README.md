@@ -58,11 +58,15 @@ These were worked out from the manuals, photos and models in the Stellar folder.
 
 | What | Assumed | How to confirm |
 |---|---|---|
-| TOOL | 0, 35.9, 544.9, 90, 21.8, -90, from the torch body in the sensor-arm model. How it is turned on the flange is a guess | Type `TOOL` on the controller, enter the values in Cell settings |
+| TOOL | 0, 35.9, 544.9, 90, 21.8, -90, from the torch in the sensor-arm model, whose README calls the neck bend a guess. How it is turned on the flange is a guess too | Type `TOOL` on the controller, enter the values in Cell settings |
+| Joint limits | The BA006L manual's | Type `ULIMIT` and `LLIMIT`, copy the Current rows into Cell settings |
+| Wrist load | Not checked. The sensor arm alone takes about half of what JT4 and JT5 may carry | Weigh the torch, see [docs/folder_check.md](docs/folder_check.md) |
 | Axes | 9 (arm, track, two positioners), from the photos | Type `ID` on the controller |
 | Base origin | Mounting surface | WHERE test in Cell settings |
 | Home pose | 0, -20, -110, 0, -50, 0 | Check that it is clear of both positioners |
 | Weld schedules | Starting values for 3 mm steel. The mitre sample in the sensor maker's pictures looks thinner | Prove on scrap. Amps and volts on the Panasonic must agree with the schedule |
+
+How the program agrees with each file of the Stellar folder: [docs/folder_check.md](docs/folder_check.md).
 
 ## What protects the cell
 
@@ -72,13 +76,15 @@ These were worked out from the manuals, photos and models in the Stellar folder.
 - Track and positioners stay where the operator parked them unless a setup says otherwise.
 - `<job>.prf` follows every seam 10 mm off without arc. The program never switches the arc on; the WELD key does.
 - With *Output signal* the output goes off whenever the program stops, and `<job>.off` runs the seams with it off.
-- Every exported file is read back by a separate interpreter and run on the robot model. It must stay on the drawing and clear of the work.
+- Every exported file is read back by a separate interpreter and run on the robot model. It must stay on the drawing, clear of the work
+  and clear of the robot's own arm.
 
 ## Limits
 
 - Not yet run on the real controller. The instructions follow the AS manual (90209-1022DED) and arc welding manual (90209-1023DEB).
-- Clearance knows the drawing, the torch and the forearm. It does not know the positioners, clamps, cables or fence unless they are
-  in the drawing as Fixture. A floor or table height can be set in Cell settings.
+- Clearance knows the drawing, the torch, the sensor arm (tick it in Cell settings) and the arm. It does not know the positioners,
+  clamps, cables, wire feeder or fence unless they are in the drawing as Fixture. A floor or table height can be set in Cell settings.
+- The Gocator is only lifted out of the way. It is not used to find or inspect seams.
 - Joints are found where parts touch within the fit-up gap. Parts drawn running into each other have no edge there to weld.
 - Distortion and fit-up are not corrected. There is no seam tracking, and the corners are touched by hand. Kawasaki's touch sensing
   option (`XAC`) could do it with the wire if the controller has it (Aux 1404-10) and the contact signal is wired (1GN board, CN6).

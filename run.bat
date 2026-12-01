@@ -21,9 +21,24 @@ call %PY% -m venv .venv || goto fail
 .venv\Scripts\python -m pip install -q --upgrade pip
 .venv\Scripts\python -m pip install -q -r requirements.txt || goto fail
 :start
+rem Windows may refuse to load the CAD kernel (Smart App Control). Then try the older build once.
+.venv\Scripts\python -c "import OCP.Bnd" >nul 2>&1 && goto run
+echo The CAD kernel does not load. Trying the older build 7.9.3.1 ...
+.venv\Scripts\python -m pip install -q cadquery-ocp-novtk==7.9.3.1 || goto nokernel
+.venv\Scripts\python -c "import OCP.Bnd" || goto nokernel
+echo The older build loads.
+:run
 .venv\Scripts\python -m cad2as %*
 pause
 exit /b
+:nokernel
+echo.
+echo The CAD kernel could not be started. The reason is in the lines above.
+echo If it says "Application Control policy has blocked this file", Windows does not trust
+echo this build either: use cad2as on the Mac and open a STEP file exported from Inventor.
+echo If it is a download error, check the internet connection and start this again.
+pause
+exit /b 1
 :nopy
 echo.
 echo No usable Python found. cad2as needs 64-bit (x64) Python 3.10, 3.11, 3.12 or 3.13.
