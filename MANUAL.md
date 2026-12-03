@@ -8,6 +8,8 @@ CAD drawing in, weld program out, for the Kawasaki BA006L with the Panasonic YD-
 
 Double-click `run.command`. The app opens in the browser. Keep the terminal window open; Ctrl+C there stops the app.
 
+On Windows: [MANUAL_WINDOWS.md](MANUAL_WINDOWS.md).
+
 ## 2. Once per cell: *Cell settings*
 
 | Page, in this order | Enter | Controller command |

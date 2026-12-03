@@ -12,7 +12,8 @@ the Kawasaki AS program for the BA006L cell.
 > [!WARNING]
 > **Not yet run on the real robot.** First run of every program: 10 % speed, hand on the emergency stop.
 
-How to use it, on one page: [MANUAL.md](MANUAL.md). What to type at the robot: [docs/at_the_robot.md](docs/at_the_robot.md).
+How to use it, on one page: [MANUAL.md](MANUAL.md), or [MANUAL_WINDOWS.md](MANUAL_WINDOWS.md) on Windows, with pictures.
+What to type at the robot: [docs/at_the_robot.md](docs/at_the_robot.md).
 
 ## Start
 
@@ -20,7 +21,8 @@ Needs Python 3.10 to 3.13 from [python.org](https://www.python.org/downloads/); 
 The first start installs the CAD kernel into `.venv` (about 400 MB, a few minutes).
 
 - Mac: double-click `run.command`
-- Windows: double-click `run.bat` (not tested)
+- Windows: double-click `run.bat` (not tested). Installing step by step, and what to do when it does not start:
+  [MANUAL_WINDOWS.md](MANUAL_WINDOWS.md)
 
 The app opens in the browser. Everything runs on this computer and nothing is uploaded. Keep the terminal window open;
 Ctrl+C there stops the app.
@@ -134,7 +136,7 @@ How the program agrees with each file of the Stellar folder: [docs/folder_check.
 | `cad2as/server.py`, `static/` | the app |
 | `samples/` | drawings to try, and an example job with its AS file |
 | `tests/` | tests, and `fuzz.py` for random jobs |
-| `docs/` | at the robot, the check against the Stellar folder, and the screenshots above |
+| `docs/` | at the robot, the check against the Stellar folder, and the pictures for this README and MANUAL_WINDOWS.md |
 | `cell.json`, `out/`, `work/` | your settings, jobs and programs, and copies of the drawings chosen or dropped in the browser |
 
 ## Command line
